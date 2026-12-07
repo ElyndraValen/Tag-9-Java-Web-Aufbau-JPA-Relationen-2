@@ -1,0 +1,70 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+    <h:head>
+        <title>Tag 9 - Lösung Mini-Challenge: Tags</title>
+        <h:outputStylesheet library="css" name="style.css"/>
+    </h:head>
+    <h:body>
+        <div class="container">
+            <h1>🏷️ Mini-Challenge: Course ↔ Tag (@ManyToMany)</h1>
+            <nav class="nav">
+                <a href="index.xhtml">JSF-Seite</a>
+                <a href="orders">Orders (Servlet)</a>
+                <a href="students">Students (Servlet)</a>
+            </nav>
+
+            <h:messages styleClass="info"/>
+
+            <h:panelGroup rendered="#{empty tagController.courses}">
+                <p class="info">Noch keine Kurse – zuerst unter <a href="students">/students</a> Testdaten anlegen.</p>
+            </h:panelGroup>
+
+            <h:form id="add" rendered="#{not empty tagController.courses}">
+                <h2>Tag zuordnen</h2>
+                <h:selectOneMenu id="course" value="#{tagController.courseId}">
+                    <f:selectItems value="#{tagController.courses}" var="c"
+                                   itemValue="#{c.id}" itemLabel="#{c.id}: #{c.title}"/>
+                </h:selectOneMenu>
+                <h:inputText id="name" value="#{tagController.tagName}" required="true"
+                             requiredMessage="Bitte einen Tag-Namen eingeben" maxlength="50"/>
+                <h:commandButton id="save" value="Hinzufügen" action="#{tagController.add}" styleClass="button"/>
+            </h:form>
+
+            <h:form id="list">
+                <h2>Alle Tags</h2>
+                <h:dataTable value="#{tagController.tags}" var="t" styleClass="orders-table"
+                             rendered="#{not empty tagController.tags}">
+                    <h:column>
+                        <f:facet name="header">Tag</f:facet>
+                        #{t.name}
+                    </h:column>
+                    <h:column>
+                        <f:facet name="header">Kurse</f:facet>
+                        <ui:repeat xmlns:ui="jakarta.faces.facelets" value="#{t.courses.toArray()}" var="c">
+                            #{c.title}
+                            <h:commandLink value="×" title="entfernen"
+                                           action="#{tagController.remove(c.id, t.id)}"/>
+                            &#160;
+                        </ui:repeat>
+                    </h:column>
+                </h:dataTable>
+            </h:form>
+
+            <h:form id="search">
+                <h2>Kurse zu einem Tag suchen</h2>
+                <h:inputText id="tag" value="#{tagController.searchTag}"/>
+                <h:commandButton id="go" value="Suchen" action="#{tagController.search}" styleClass="button"/>
+                <h:dataTable value="#{tagController.searchResult}" var="c" styleClass="orders-table"
+                             rendered="#{tagController.searchResult ne null}">
+                    <h:column>
+                        <f:facet name="header">Treffer</f:facet>
+                        #{c.title} (#{c.credits} Credits)
+                    </h:column>
+                </h:dataTable>
+            </h:form>
+        </div>
+    </h:body>
+</html>

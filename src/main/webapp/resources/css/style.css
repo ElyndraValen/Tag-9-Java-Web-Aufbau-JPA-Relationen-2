@@ -1,0 +1,16 @@
+body { font-family: system-ui, Arial, sans-serif; margin: 0; background: #f5f7fa; color: #2c3e50; }
+.container { max-width: 960px; margin: 0 auto; padding: 16px; }
+h1 { margin-bottom: 4px; }
+.subtitle { margin: 2px 0; color: #5d6d7e; }
+.nav { margin: 16px 0; }
+.nav a { display: inline-block; margin: 0 8px 8px 0; padding: 8px 12px; background: #3498db; color: #fff; text-decoration: none; border-radius: 4px; }
+.button, button { padding: 8px 14px; border: 0; border-radius: 4px; background: #27ae60; color: #fff; cursor: pointer; }
+table, .orders-table { border-collapse: collapse; width: 100%; margin: 8px 0 16px; background: #fff; }
+th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+th { background: #3498db; color: #fff; }
+.info { background: #ecf0f1; padding: 12px; border-radius: 4px; margin: 12px 0; }
+.status-PENDING { color: #e67e22; }
+.status-CONFIRMED, .status-SHIPPED { color: #2980b9; }
+.status-DELIVERED { color: #27ae60; }
+.status-CANCELLED { color: #c0392b; }
+footer { margin-top: 24px; color: #7f8c8d; font-size: 0.9em; }

@@ -1,0 +1,95 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+
+    <h:head>
+        <title>Java Web Aufbau Tag 9 - JSF CRUD Demo</title>
+        <h:outputStylesheet library="css" name="style.css"/>
+    </h:head>
+
+    <h:body>
+        <div class="container">
+            <header>
+                <h1>☕ Java Web Aufbau Tag 9</h1>
+                <p class="subtitle">JPA + JSF ohne EJBs</p>
+                <p class="subtitle">@Named Beans + @Transactional</p>
+            </header>
+
+            <nav class="nav">
+                <a href="index.xhtml">JSF-Seite</a>
+                <a href="orders">Orders (Servlet)</a>
+                <a href="students">Students (Servlet)</a>
+                <a href="tags.xhtml">Tags (Lösung)</a>
+            </nav>
+
+            <main>
+                <h:form>
+                    <h2>🚀 Test-Daten erstellen</h2>
+                    <p>Erstelle einen User mit Profile und Order:</p>
+                    <h:commandButton value="Test-Daten generieren"
+                                    action="#{orderController.createTestData}"
+                                    styleClass="button"/>
+                </h:form>
+
+                <h:form>
+                    <h2>📋 Recent Orders</h2>
+
+                    <h:dataTable value="#{orderController.orders}"
+                                var="order"
+                                styleClass="orders-table"
+                                rendered="#{not empty orderController.orders}">
+                        <h:column>
+                            <f:facet name="header">Order#</f:facet>
+                            #{order.orderNumber}
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">User</f:facet>
+                            #{order.user.username}
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">Amount</f:facet>
+                            €#{order.totalAmount}
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">Status</f:facet>
+                            <span class="status-#{order.status}">
+                                #{order.status}
+                            </span>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">Date</f:facet>
+                            <!-- type="localDateTime" ist für java.time.LocalDateTime nötig -->
+                            <h:outputText value="#{order.createdAt}">
+                                <f:convertDateTime type="localDateTime" pattern="dd.MM.yyyy HH:mm"/>
+                            </h:outputText>
+                        </h:column>
+                    </h:dataTable>
+
+                    <h:panelGroup rendered="#{empty orderController.orders}">
+                        <div class="info">
+                            <p>Keine Orders vorhanden. Erstelle Test-Daten oben.</p>
+                        </div>
+                    </h:panelGroup>
+                </h:form>
+
+                <div class="info">
+                    <h3>ℹ️ Was demonstriert diese App?</h3>
+                    <ul>
+                        <li><strong>@Named Beans</strong> statt EJBs – einfacher!</li>
+                        <li><strong>@Transactional</strong> – deklaratives TX Management</li>
+                        <li><strong>JSF Facelets</strong> – moderne UI mit .xhtml</li>
+                        <li><strong>JPA Relations</strong> – @OneToOne, @OneToMany</li>
+                        <li><strong>@ManyToMany</strong> – Student ↔ Course: siehe <a href="students">/students</a></li>
+                    </ul>
+                </div>
+            </main>
+
+            <footer>
+                <p>© 2025 Fleet Data &amp; System Consulting</p>
+                <p>Java Web Aufbau - Tag 9 von 10</p>
+            </footer>
+        </div>
+    </h:body>
+</html>
