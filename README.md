@@ -132,8 +132,8 @@ landet über `webResources` im WAR.
 
 ## Abweichungen vom Blogbeitrag
 
-- **Ein Repository statt drei ZIPs.** Der Beitrag verspricht `Tag9-Pure-JPA-Servlet.zip`,
-  `Tag9-JSF-Tomcat.zip` und `Tag9-JSF-Payara.zip`. Hier gibt es stattdessen ein WAR für Payara,
+- **Ein Repository statt drei ZIPs.** Der Beitrag beschreibt drei Projekte (Pure JPA + Servlet,
+  JSF auf Tomcat, JSF auf Payara). Hier gibt es stattdessen ein WAR für Payara,
   das Projekt 1 (Servlet + `@Stateless`-EJB) und Projekt 3 (JSF + `@Named`/`@Transactional`, EclipseLink)
   nebeneinander enthält – gleiche Entities, gleiche Datenbank.
 - **Keine Tomcat-Variante (Projekt 2).** Tomcat bringt weder JPA noch CDI, JSF oder JTA mit.
@@ -147,17 +147,12 @@ landet über `webResources` im WAR.
 - **Java 17** als Mindestversion (`maven.compiler.release`), der Beitrag nennt JDK 21 – läuft mit beiden.
 - **`UserProfile`** ist im Beitrag nicht abgedruckt, wird aber von `User` und `OrderDAO` benutzt;
   übernommen aus Tag 8 (gekürzt um `bio`/`phoneNumber`).
-- **`index.xhtml`:** `<f:convertDateTime>` braucht für `LocalDateTime` das Attribut
-  `type="localDateTime"`, sonst bricht die Seite ab. Außerdem eine Navigationsleiste zu den Servlets.
-- **Servlet-Listing:** Der Beitrag injiziert einen `OrderService`, zeigt an anderer Stelle aber
-  `OrderManagementService` als `@Stateless`-EJB. Verwendet wird `OrderManagementService` (wie Tag 8).
-  Die Servlets nutzen Formulare mit POST + Redirect statt `?action=create` per GET.
-- **Order entfernen mit EclipseLink:** `user.removeOrder(order)` aus dem Beitrag setzt
-  `order.setUser(null)`. Weil `user_id` `nullable = false` ist, schreibt EclipseLink beim Commit
-  zuerst `UPDATE orders SET user_id = NULL` und scheitert an der NOT-NULL-Constraint – auch mit
-  zusätzlichem `em.remove(order)`. `OrderManagementService.removeOrder()` entfernt die Order deshalb
-  nur aus der Collection und löscht sie mit `em.remove()`. Der Helper selbst bleibt wie im Beitrag
-  (und ist per Unit-Test abgesichert).
+- **`index.xhtml`:** zusätzlich eine Navigationsleiste zu den Servlets.
+- **Servlets:** Formulare mit POST + Redirect statt `?action=create` per GET.
+- **Order entfernen mit EclipseLink:** wie im Beitrag unter „Stolperfalle beim Löschen“ beschrieben.
+  `OrderManagementService.removeOrder()` nimmt die Order nur aus der Collection und löscht sie mit
+  `em.remove()`. `user.removeOrder(order)` würde über `order.setUser(null)` an der NOT-NULL-Spalte
+  `user_id` scheitern. Der Helper selbst bleibt wie im Beitrag (und ist per Unit-Test abgesichert).
 - **`@ManyToMany`-Demo:** Der Beitrag zeigt nur die Entities `Student`/`Course`. Service, Servlet
   (`/students`) und Testdaten sind ergänzt.
 - **Datenbank:** standardmäßig eingebettete H2 statt MySQL (siehe oben), damit die Demo ohne
